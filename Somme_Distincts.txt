@@ -1,0 +1,47 @@
+ALGORITHM Somme_Distincts
+
+VAR
+    T1 : ARRAY_OF INTEGER[100];
+    T2 : ARRAY_OF INTEGER[100];
+    n1, n2 : INTEGER;
+    i, j : INTEGER;
+    somme : INTEGER;
+    existe : BOOLEAN;
+
+BEGIN
+
+    somme := 0;
+
+    // Parcours du premier tableau
+    FOR i FROM 0 TO n1-1 DO
+        existe := FALSE;
+
+        FOR j FROM 0 TO n2-1 DO
+            IF T1[i] = T2[j] THEN
+                existe := TRUE;
+            END_IF
+        END_FOR
+
+        IF existe = FALSE THEN
+            somme := somme + T1[i];
+        END_IF
+    END_FOR
+
+    // Parcours du deuxième tableau
+    FOR i FROM 0 TO n2-1 DO
+        existe := FALSE;
+
+        FOR j FROM 0 TO n1-1 DO
+            IF T2[i] = T1[j] THEN
+                existe := TRUE;
+            END_IF
+        END_FOR
+
+        IF existe = FALSE THEN
+            somme := somme + T2[i];
+        END_IF
+    END_FOR
+
+    WRITE(somme);
+
+END

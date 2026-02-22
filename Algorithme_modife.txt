@@ -1,0 +1,23 @@
+ALGORITHM Orthogonal_Test
+
+VAR
+    v1 : ARRAY_OF REAL[100];
+    v2 : ARRAY_OF REAL[100];
+    n, k : INTEGER;
+    ps : REAL;
+
+BEGIN
+
+    FOR k FROM 1 TO n DO
+
+        ps := dot_product(v1, v2, n);
+
+        IF ps = 0 THEN
+            WRITE("Vecteurs orthogonaux");
+        ELSE
+            WRITE("Non orthogonaux");
+        END_IF
+
+    END_FOR
+
+END
